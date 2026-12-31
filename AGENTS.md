@@ -1,0 +1,3 @@
+# Assistant guide
+
+Use a clean checkout and Python 3.10 or newer. Read SETUP.md. The demo generates explicitly fictional results without a model. Do not present those timings as measurements. Keep credentials out of files and chat. Never use a cloud endpoint or a local proxy to a paid service. Do not assume an available model is loaded. A server may load a model on demand. Ask the owner before using machine resources, installing tools, or changing the server state. Do not publish generated reports or the owner's model identifiers. The tests use an ephemeral loopback server. No tools should execute code returned by a model. If a local model cannot return strict JSON or use vision, report the limitation and offer a text-only run.

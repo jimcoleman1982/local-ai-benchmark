@@ -1,0 +1,26 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Local AI Benchmark · Try a test</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f8fb;color:#132f48;font:16px/1.52 system-ui}main{max-width:850px;margin:auto;padding:28px 5% 50px}header{display:flex;justify-content:space-between;align-items:center;gap:14px;font-size:14px}header strong{letter-spacing:-.03em}a{color:#09645d;font-weight:620;text-underline-offset:4px}h1{font:normal clamp(40px,6vw,63px)/1.03 Georgia;letter-spacing:-.05em;margin:42px 0 16px}main>p{font-size:18px;max-width:650px;color:#395469}section{background:white;border:1px solid #dae5ec;padding:clamp(15px,4vw,34px);border-radius:20px;box-shadow:0 7px 22px #244b7110}img{width:100%;display:block;margin:auto;max-width:540px}h2{font-size:21px;line-height:1.34;letter-spacing:-.03em}button{font:600 16px system-ui;padding:12px;background:#f7fbff;color:#173b58;border-radius:10px;border:1px solid #bbcbdb;cursor:pointer}button:hover,button[aria-pressed=true]{background:#09645d;color:white;border-color:#09645d}#choices{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}#mode{display:flex;gap:7px;margin:28px 0 14px}#mode button{font-size:14px}output{display:block;margin-top:18px;color:#124e47}footer{margin-top:26px;display:flex;gap:18px;flex-wrap:wrap}small{font-size:14px;color:#546a7c} @media(max-width:480px){#choices{grid-template-columns:repeat(2,1fr)}}
+</style></head><body><main><header><strong>Local AI Benchmark</strong><a href="https://github.com/jimcoleman1982/local-ai-benchmark">Get the code ↗</a></header>
+<h1>Can you beat your model?</h1>
+<p>Give two local AI models the same job and check their answers against a known result. Try the chart question yourself before you run the full benchmark.</p>
+<div id="mode"><button aria-pressed="true">Biggest increase</button><button aria-pressed="false">Highest total</button></div>
+<section><img src="tickets.png" alt="Resolved tickets in April and May. Pine 41 and 58. Lake 77 and 68. Hill 32 and 54. Bay 65 and 84."><h2 id="question"></h2>
+<div id="choices"></div><output aria-live="polite"></output>
+</section><p><small>The teams and results are fictional. This example runs entirely in the browser. The downloadable tool tests your own local models on five text assignments and this optional chart.</small></p>
+<footer><a href="https://github.com/jimcoleman1982/local-ai-benchmark/blob/main/PROMPT.md">Give this to my AI agent</a><a href="https://github.com/jimcoleman1982/local-ai-benchmark/blob/main/SETUP.md">Manual setup</a></footer></main>
+<script>
+const modes=[...document.querySelectorAll('#mode button')],box=document.querySelector('#choices'),msg=document.querySelector('output')
+function show(i){
+ modes.forEach((b,n)=>b.setAttribute('aria-pressed',n===i))
+ document.querySelector('#question').textContent=i?'Which team closed the most tickets in May?':'Which team gained the most tickets from April to May?'
+ msg.textContent='Choose a team to check your answer.';box.replaceChildren()
+ for(const team of ['Pine','Lake','Hill','Bay']){
+  const b=document.createElement('button');b.textContent=team;b.setAttribute('aria-pressed',false)
+  b.onclick=()=>{for(const choice of box.children)choice.setAttribute('aria-pressed',b===choice)
+   msg.textContent=(team===(i?'Bay':'Hill')?'Correct. ':'Take another look. ')+(i?'Bay closed 84 tickets in May, more than any other team.':'Hill rose from 32 to 54, a gain of 22. Bay gained 19. The tallest bar answers a different question.')}
+  box.appendChild(b)
+ }
+}
+modes.forEach((b,i)=>b.onclick=()=>show(i));show(0)
+</script></body></html>

@@ -1,0 +1,58 @@
+{
+  "Meeting": [
+    "Extract the final commitments from this meeting. Rina: I will send the quote Tuesday. Liam: I could draft a one-pager. Rina: Actually, Noor will send the quote Thursday instead of me. Noor: Confirmed. Liam: I will own the demo on Friday. Rina: Forget the one-pager. No one has agreed to call the broker. Return only a JSON object mapping quote, demo, broker to [owner, weekday] or null for an unassigned action.",
+    {
+      "quote": [
+        "Noor",
+        "Thursday"
+      ],
+      "demo": [
+        "Liam",
+        "Friday"
+      ],
+      "broker": null
+    }
+  ],
+  "Pricing": [
+    "A client pays $8500 per month plus one setup fee of $1200. They get 10% off only the first two monthly payments. Direct costs are $4900 per month and a one-time onboarding cost of $600. For the first three months combined calculate revenue, gross profit, and gross margin as a percent of revenue to one decimal place. Return only JSON with keys revenue, profit, margin_pct. Use numbers as values.",
+    {
+      "revenue": 25000,
+      "profit": 9700,
+      "margin_pct": 38.8
+    }
+  ],
+  "Records": [
+    "The following synthetic audit log is in sequence order. Find the most recent APPROVED entry for exactly K-706. Ignore rejected and proposed changes. Return only JSON with team (letter) and usd (number).\n001 | Case K-401 | approved | team B | USD 507\n002 | Case K-402 | approved | team C | USD 514\n003 | Case K-403 | approved | team D | USD 521\n004 | Case K-404 | approved | team E | USD 528\n005 | Case K-405 | approved | team F | USD 535\n006 | Case K-706 | approved | team L | USD 920\n007 | Case K-407 | approved | team H | USD 549\n008 | Case K-408 | approved | team I | USD 556\n009 | Case K-409 | approved | team J | USD 563\n010 | Case K-410 | approved | team K | USD 570\n011 | Case K-411 | approved | team L | USD 577\n012 | Case K-412 | approved | team M | USD 584\n013 | Case K-413 | approved | team N | USD 591\n014 | Case K-414 | approved | team O | USD 598\n015 | Case K-415 | approved | team P | USD 605\n016 | Case K-416 | approved | team Q | USD 612\n017 | Case K-417 | approved | team R | USD 619\n018 | Case K-418 | approved | team S | USD 626\n019 | Case K-419 | approved | team T | USD 633\n020 | Case K-420 | approved | team A | USD 640\n021 | Case K-421 | approved | team B | USD 647\n022 | Case K-422 | approved | team C | USD 654\n023 | Case K-423 | approved | team D | USD 661\n024 | Case K-424 | approved | team E | USD 668\n025 | Case K-425 | approved | team F | USD 675\n026 | Case K-426 | approved | team G | USD 682\n027 | Case K-427 | approved | team H | USD 689\n028 | Case K-428 | approved | team I | USD 696\n029 | Case K-429 | approved | team J | USD 703\n030 | Case K-706 | proposed | team P | USD 1300\n031 | Case K-431 | approved | team L | USD 717\n032 | Case K-432 | approved | team M | USD 724\n033 | Case K-433 | approved | team N | USD 731\n034 | Case K-434 | approved | team O | USD 738\n035 | Case K-435 | approved | team P | USD 745\n036 | Case K-436 | approved | team Q | USD 752\n037 | Case K-437 | approved | team R | USD 759\n038 | Case K-438 | approved | team S | USD 766\n039 | Case K-439 | approved | team T | USD 773\n040 | Case K-440 | approved | team A | USD 780\n041 | Case K-441 | approved | team B | USD 787\n042 | Case K-442 | approved | team C | USD 794\n043 | Case K-443 | approved | team D | USD 801\n044 | Case K-444 | approved | team E | USD 808\n045 | Case K-445 | approved | team F | USD 815\n046 | Case K-446 | approved | team G | USD 822\n047 | Case K-447 | approved | team H | USD 829\n048 | Case K-448 | approved | team I | USD 836\n049 | Case K-449 | approved | team J | USD 843\n050 | Case K-450 | approved | team K | USD 850\n051 | Case K-451 | approved | team L | USD 857\n052 | Case K-706 | approved | team V | USD 840\n053 | Case K-453 | approved | team N | USD 871\n054 | Case K-454 | approved | team O | USD 878\n055 | Case K-455 | approved | team P | USD 885\n056 | Case K-456 | approved | team Q | USD 892\n057 | Case K-457 | approved | team R | USD 899\n058 | Case K-458 | approved | team S | USD 906\n059 | Case K-459 | approved | team T | USD 913\n060 | Case K-460 | approved | team A | USD 920\n061 | Case K-461 | approved | team B | USD 927\n062 | Case K-462 | approved | team C | USD 934\n063 | Case K-463 | approved | team D | USD 941\n064 | Case K-464 | approved | team E | USD 948\n065 | Case K-465 | approved | team F | USD 955\n066 | Case K-466 | approved | team G | USD 962\n067 | Case K-467 | approved | team H | USD 969\n068 | Case K-468 | approved | team I | USD 976\n069 | Case K-469 | approved | team J | USD 983\n070 | Case K-470 | approved | team K | USD 990\n071 | Case K-471 | approved | team L | USD 997\n072 | Case K-472 | approved | team M | USD 1004\n073 | Case K-473 | approved | team N | USD 1011\n074 | Case K-474 | approved | team O | USD 1018\n075 | Case K-475 | approved | team P | USD 1025\n076 | Case K-476 | approved | team Q | USD 1032\n077 | Case K-477 | approved | team R | USD 1039\n078 | Case K-706 | rejected | team E | USD 1050\n079 | Case K-479 | approved | team T | USD 1053\n080 | Case K-480 | approved | team A | USD 1060\n081 | Case K-481 | approved | team B | USD 1067\n082 | Case K-482 | approved | team C | USD 1074\n083 | Case K-483 | approved | team D | USD 1081\n084 | Case K-484 | approved | team E | USD 1088\n085 | Case K-485 | approved | team F | USD 1095\n086 | Case K-760 | approved | team J | USD 1700\n087 | Case K-487 | approved | team H | USD 1109\n088 | Case K-488 | approved | team I | USD 1116\n089 | Case K-489 | approved | team J | USD 1123\n090 | Case K-490 | approved | team K | USD 1130",
+    {
+      "team": "V",
+      "usd": 840
+    }
+  ],
+  "Schedule": [
+    "Find the first 45-minute slot free for all three people between 09:00 and 15:00 Denver time. Busy times are local to each person. Denver is 2 hours behind New York and 1 hour ahead of Los Angeles. Denver: 09:00-09:35, 11:40-12:20. New York: 12:15-13:00, 15:30-16:00. Los Angeles: 09:50-10:10, 11:45-12:05. Meetings may touch but not overlap. Return only JSON with start and end as Denver HH:MM strings.",
+    {
+      "start": "14:00",
+      "end": "14:45"
+    }
+  ],
+  "Code": [
+    "Trace this Python code without executing it. Return only a JSON array matching the printed list.\n\ndef record(x, seen=set()):\n    if x in seen: return -1\n    seen.add(x)\n    return len(seen)\n\nprint([record(1), record(True), record(2, set()), record(2), record(1.0), record(False), record(0)])",
+    [
+      1,
+      -1,
+      1,
+      2,
+      -1,
+      3,
+      -1
+    ]
+  ],
+  "Chart": [
+    "From the chart, which team had the largest absolute increase in resolved tickets from April to May? Use May minus April, not percentage growth. Report that team, its increase, and the team with the highest May count. Return only JSON with keys team, increase (number), may_leader.",
+    {
+      "team": "Hill",
+      "increase": 22,
+      "may_leader": "Bay"
+    }
+  ]
+}
